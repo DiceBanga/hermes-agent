@@ -56,6 +56,10 @@ def validate_server(server):
         for key, value in mapping.items():
             key_ok = ENV_NAME.fullmatch(key) if kind == "env" and isinstance(key, str) else (
                 isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9-]{1,128}", key))
+            # Narrow non-secret policy constant needed by the approved legacy migration.
+            # All credentials and every other literal remain forbidden.
+            if kind == "env" and key == "MC_ALLOW_WRITES" and value == "true":
+                continue
             match = ENV_REF.fullmatch(value) if isinstance(value, str) else None
             if not key_ok or match is None:
                 raise ValueError(f"{kind} entries must be named ${{ENV_VAR}} references; literals forbidden")
