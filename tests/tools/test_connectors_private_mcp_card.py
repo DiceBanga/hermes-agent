@@ -39,7 +39,7 @@ def test_private_card_is_the_native_approval_state_machine(monkeypatch, answer, 
     fixture = ApprovedFixture(["example"])
     monkeypatch.setattr(private_mcp, "PrivateBackend", lambda names: fixture)
     monkeypatch.setattr("tools.connectors.mcp._register_connected", lambda *args: ([], ""))
-    live.reset_for_tests()
+    live._open.clear()
 
     def callback(payload):
         assert "NOT Nous-reviewed" in payload["targets"][0]["instructions"]
@@ -56,4 +56,4 @@ def test_private_card_is_the_native_approval_state_machine(monkeypatch, answer, 
         assert "NOT Nous-reviewed" in result["note"]
         assert len(fixture.calls) == installs
     finally:
-        live.reset_for_tests()
+        live._open.clear()
