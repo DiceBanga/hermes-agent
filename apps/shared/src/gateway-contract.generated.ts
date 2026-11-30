@@ -4007,6 +4007,7 @@ export interface CommandsCatalogResult {
   warning?: string
   plugin_discovery_error?: string
   plugin_commands?: Record<string, string>
+  plugin_busy_commands?: string[]
   retired?: Record<string, string>
 }
 export interface CommandCatalogMeta {
@@ -4056,6 +4057,7 @@ export interface SlashExecParams {
   session_id: string
   command: string
   profile?: string | null
+  ask_owner?: string | null
 }
 /** Plain worker/plugin text in ``output`` (+ ``warning``), or — when the command was rerouted to ``command.dispatch`` — that method's directive fields with ``type`` set. */
 export interface SlashExecResult {
@@ -4474,7 +4476,7 @@ export interface McpServersStatusResult {
   servers: McpServerRuntimeRow[]
   checked_at: number
 }
-/** Safe projection of ``tools.mcp_tool_discovery.get_mcp_status`` rows. */
+/** Safe projection of ``tools.mcp.discovery.get_mcp_status`` rows. */
 export interface McpServerRuntimeRow {
   name: string
   transport: string
@@ -5696,6 +5698,7 @@ export interface ClarifyRequestParams {
   session_id: string
   questions: ClarifyQuestion[]
   answers?: Record<string, string | null> | null
+  owner?: string | null
 }
 export interface ClarifyQuestion {
   qid: string
